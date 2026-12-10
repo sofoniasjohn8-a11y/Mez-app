@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import * as FileSystem from 'expo-file-system/legacy';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export type Settings = {
   fontSize: 'small' | 'medium' | 'large';
@@ -13,25 +13,25 @@ const DEFAULTS: Settings = {
   showPreview: true,
 };
 
-const FILE = FileSystem.documentDirectory + 'mezmur_settings.json';
+const STORAGE_KEY = '@mezmur_settings';
 
 export function useSettings() {
   const [settings, setSettings] = useState<Settings>(DEFAULTS);
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    FileSystem.readAsStringAsync(FILE)
-      .then((val) => {
-        if (val) setSettings({ ...DEFAULTS, ...JSON.parse(val) });
+    AsyncStorage.getItem(STORAGE_KEY)
+      .then((raw) => {
+        if (raw) setSettings({ ...DEFAULTS, ...JSON.parse(raw) });
       })
       .catch(() => {})
       .finally(() => setLoaded(true));
   }, []);
 
-  const update = useCallback(async (patch: Partial<Settings>) => {
+  const update = useCallback((patch: Partial<Settings>) => {
     setSettings((prev) => {
       const next = { ...prev, ...patch };
-      FileSystem.writeAsStringAsync(FILE, JSON.stringify(next)).catch(() => {});
+      AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(next)).catch(() => {});
       return next;
     });
   }, []);
