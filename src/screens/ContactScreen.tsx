@@ -24,7 +24,6 @@ export function ContactScreen() {
     { icon: '✉️', label: 'በኢሜይል ያግኙን', action: () => openLink(`mailto:${CONTACT.email}`), bg: colors.authorBadgeBg },
     { icon: '📞', label: 'በስልክ ያግኙን', action: () => openLink(`tel:${CONTACT.phone}`), bg: colors.authorBadgeBg },
     { icon: '💬', label: 'በቴሌግራም ያግኙን', action: () => openLink(`https://t.me/${CONTACT.telegram}`), bg: colors.authorBadgeBg },
-    { icon: '📝', label: 'አስተያየት ላኩ', action: () => openLink(`mailto:${CONTACT.email}?subject=Feedback&body=`), bg: colors.authorBadgeBg },
   ];
 
   return (
@@ -55,16 +54,6 @@ export function ContactScreen() {
             <Text style={[styles.arrow, { color: colors.chevron }]}>›</Text>
           </TouchableOpacity>
         ))}
-
-        <Text style={[styles.sectionLabel, { color: colors.sectionLabel }]}>አስተያየት ወይም ጥቆማ</Text>
-
-        <TouchableOpacity style={[styles.contactBtn, { backgroundColor: colors.cardBg, shadowColor: colors.tabBarShadow }]} activeOpacity={0.75} onPress={contactBtns[3].action}>
-          <View style={[styles.iconBox, { backgroundColor: colors.authorBadgeBg }]}>
-            <Text style={styles.iconText}>{contactBtns[3].icon}</Text>
-          </View>
-          <Text style={[styles.btnLabel, { color: colors.title }]}>{contactBtns[3].label}</Text>
-          <Text style={[styles.arrow, { color: colors.chevron }]}>›</Text>
-        </TouchableOpacity>
 
         <Text style={[styles.version, { color: colors.emptyText }]}>ስሪት 1.0.0</Text>
       </ScrollView>

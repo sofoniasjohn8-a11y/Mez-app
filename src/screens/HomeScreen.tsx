@@ -162,7 +162,7 @@ export function HomeScreen({ navigation, history, onOpenMezmur, favorites, toggl
         <View style={[styles.modalContainer, { backgroundColor: colors.appBg }]}>
           <View style={[styles.modalHeader, { backgroundColor: colors.headerBg }]}>
             <View style={[styles.modalHeaderInner, { paddingTop: Constants.statusBarHeight + 10 }]}>
-              <Text style={[styles.modalTitle, { color: colors.headerTitle }]}>የአሁን ታሪክ</Text>
+              <Text style={[styles.modalTitle, { color: colors.headerTitle }]}>የታዩ መዝሙሮች</Text>
               <TouchableOpacity onPress={() => setShowHistory(false)} activeOpacity={0.6}>
                 <Text style={styles.modalClose}>✕</Text>
               </TouchableOpacity>
@@ -171,7 +171,7 @@ export function HomeScreen({ navigation, history, onOpenMezmur, favorites, toggl
           {history.length === 0 ? (
             <View style={styles.emptyWrap}>
               <Text style={[styles.emptyIcon, { color: colors.emptyIcon }]}>🕘</Text>
-              <Text style={[styles.emptyText, { color: colors.emptyText }]}>እስካሁን ምንም መዝሙር አልተከፈተም።</Text>
+              <Text style={[styles.emptyText, { color: colors.emptyText }]}>እስካሁን ምንም የታየ መዝሙር የለም።</Text>
             </View>
           ) : (
             <FlatList
@@ -191,7 +191,7 @@ export function HomeScreen({ navigation, history, onOpenMezmur, favorites, toggl
         <View style={[styles.modalContainer, { backgroundColor: colors.appBg }]}>
           <View style={[styles.modalHeader, { backgroundColor: colors.headerBg }]}>
             <View style={[styles.modalHeaderInner, { paddingTop: Constants.statusBarHeight + 10 }]}>
-              <Text style={[styles.modalTitle, { color: colors.headerTitle }]}>⭐ እገዛዎች</Text>
+              <Text style={[styles.modalTitle, { color: colors.headerTitle }]}>⭐ ምርጦች</Text>
               <TouchableOpacity onPress={() => setShowFavorites(false)} activeOpacity={0.6}>
                 <Text style={styles.modalClose}>✕</Text>
               </TouchableOpacity>
@@ -201,7 +201,7 @@ export function HomeScreen({ navigation, history, onOpenMezmur, favorites, toggl
             <View style={styles.emptyWrap}>
               <Text style={[styles.emptyIcon, { color: colors.emptyIcon }]}>⭐</Text>
               <Text style={[styles.emptyText, { color: colors.emptyText }]}>
-                እስካሁን ምንም እገዛ አልተደረገም።{'\n'}የመዝሙር ገጽ ላይ ⭐ ይጫኑ።
+                እስካሁን ምንም ምርጥ አልተመረጠም።{'\n'}የመዝሙር ገጽ ላይ ⭐ ይጫኑ።
               </Text>
             </View>
           ) : (

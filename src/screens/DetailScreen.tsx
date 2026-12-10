@@ -8,7 +8,6 @@ import type { RouteProp } from '@react-navigation/native';
 import type { HomeStackParamList } from '../../App';
 import { useTheme } from '../theme';
 import type { Mezmur } from '../data/types';
-import { AudioPlayer } from '../components/AudioPlayer';
 
 interface Props {
   navigation: NativeStackNavigationProp<HomeStackParamList, 'Detail'>;
@@ -48,7 +47,7 @@ export function DetailScreen({ navigation, route, onOpenMezmur, isFavorite, togg
               style={[styles.favBtn, { backgroundColor: colors.backBtnBg }]}
             >
               <Text style={styles.favIcon}>{fav ? '⭐' : '☆'}</Text>
-              <Text style={[styles.favText, { color: colors.headerTitle }]}>{fav ? 'እገዛዎች' : 'እገዛ አድርግ'}</Text>
+              <Text style={[styles.favText, { color: colors.headerTitle }]}>{fav ? 'ምርጦች' : 'ምረጥ'}</Text>
             </TouchableOpacity>
           </View>
 
@@ -89,9 +88,6 @@ export function DetailScreen({ navigation, route, onOpenMezmur, isFavorite, togg
 
       {/* Lyrics */}
       <ScrollView style={styles.scroll} contentContainerStyle={styles.lyricsContent} showsVerticalScrollIndicator={false}>
-        {/* Audio player — optional, shows download button if not yet downloaded */}
-        <AudioPlayer mezmurId={mezmur.id} mezmurTitle={mezmur.title} />
-
         <View style={[styles.lyricsCard, { backgroundColor: colors.lyricsCardBg, shadowColor: colors.tabBarShadow }]}>
           <Text
             style={[styles.lyrics, { color: colors.body }, { fontSize, lineHeight: fontSize * 1.7 }]}
